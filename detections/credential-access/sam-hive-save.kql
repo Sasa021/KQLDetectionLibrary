@@ -3,7 +3,7 @@
 // data_source: DeviceProcessEvents
 // description: Finds reg.exe saving the SAM, SYSTEM, or SECURITY registry hive. The hive name must end at a space so a normal path under HKLM\SYSTEM\CurrentControlSet does not match.
 // false_positives: A backup or support script that exports those hives on purpose. Confirm the account and the output path.
-// tuning_notes: PLACEHOLDER. After you run this query in the lab, write the threshold you kept, any accounts or hosts you excluded, and why.
+// tuning_notes: Pending lab run. What I expect: atomic test T1003.002-1 saves the SAM hive with reg.exe and should match. I expect almost no noise on a lab VM. A backup script would be the only normal cause.
 // atomic_test: T1003.002-1
 // status: untested
 

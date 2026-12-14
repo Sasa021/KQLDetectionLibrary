@@ -109,8 +109,8 @@ def parse_query(path: Path) -> tuple[dict[str, str], str, list[str]]:
         errors.append(f"{rel(path)}: status must be untested or tested, found {status}")
 
     notes = header.get("tuning_notes", "")
-    if notes and "PLACEHOLDER" not in notes:
-        errors.append(f"{rel(path)}: tuning_notes must keep the word PLACEHOLDER")
+    if notes and "Pending lab run" not in notes:
+        errors.append(f"{rel(path)}: tuning_notes must keep the words Pending lab run")
 
     return header, body, errors
 
@@ -143,13 +143,13 @@ def parse_index() -> tuple[dict[str, dict[str, str]], list[str]]:
             )
         tested = cells[3].lower()
         fired = cells[4].lower()
-        if tested not in {"", "yes", "no"}:
+        if tested not in {"", "yes", "no", "pending lab run"}:
             errors.append(
-                f"detections-index.md:{line_no}: Tested must be blank, yes, or no"
+                f"detections-index.md:{line_no}: Tested must be blank, yes, no, or Pending lab run"
             )
-        if fired not in {"", "yes", "no"}:
+        if fired not in {"", "yes", "no", "pending lab run"}:
             errors.append(
-                f"detections-index.md:{line_no}: Fired must be blank, yes, or no"
+                f"detections-index.md:{line_no}: Fired must be blank, yes, no, or Pending lab run"
             )
         if target in rows:
             errors.append(f"detections-index.md:{line_no}: duplicate query {target}")

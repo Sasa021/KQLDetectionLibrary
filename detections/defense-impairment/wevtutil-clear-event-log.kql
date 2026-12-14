@@ -2,8 +2,8 @@
 // attack_technique: T1685.005
 // data_source: DeviceProcessEvents
 // description: Finds wevtutil.exe clearing a log (the cl command) and PowerShell Clear-EventLog or Remove-EventLog. ATT&CK v19 moved this behavior from T1070.001 to T1685.005. Clearing a log deletes local evidence and cannot be undone.
-// false_positives: An administrator clearing a noisy Application log during lab maintenance. The Security log should not be cleared on a system you still need to investigate.
-// tuning_notes: PLACEHOLDER. After you run this query in the lab, write the threshold you kept, any accounts or hosts you excluded, and why.
+// false_positives: An administrator clearing a noisy Application log during lab maintenance. The Security log should not be cleared on a system I still need to investigate.
+// tuning_notes: Pending lab run. What I expect: the wevtutil cl command from the atomic test should match. Noise should be low, apart from my own lab maintenance.
 // atomic_test: T1685.005-1
 // status: untested
 

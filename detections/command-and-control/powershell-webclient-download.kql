@@ -3,7 +3,7 @@
 // data_source: DeviceProcessEvents
 // description: Finds PowerShell command lines that download a file with WebClient, Invoke-WebRequest, or Start-BitsTransfer. This is a hunt for ingress tool transfer, not proof that the file was malicious.
 // false_positives: Administrators downloading a tool, software updates, and lab scripts. Read the URL and the destination path.
-// tuning_notes: PLACEHOLDER. After you run this query in the lab, write the threshold you kept, any accounts or hosts you excluded, and why.
+// tuning_notes: Pending lab run. What I expect: atomic test T1105-10 should match on its PowerShell download command line. Admin scripts and software updates will add noise, so I plan to record the URL and the destination path before I exclude anything.
 // atomic_test: T1105-10
 // status: untested
 

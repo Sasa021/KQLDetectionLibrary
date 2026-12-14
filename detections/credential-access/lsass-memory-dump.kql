@@ -1,9 +1,9 @@
 // name: LSASS memory dump
 // attack_technique: T1003.001
 // data_source: DeviceProcessEvents
-// description: Finds process starts that dump LSASS memory with comsvcs.dll MiniDump or with ProcDump. Read the command line before you treat a row as hostile.
+// description: Finds process starts that dump LSASS memory with comsvcs.dll MiniDump or with ProcDump. Read the command line before I treat a row as hostile.
 // false_positives: A support engineer dumping a process with ProcDump, and some security tools that open LSASS. A dump of a process other than LSASS should not match this query.
-// tuning_notes: PLACEHOLDER. After you run this query in the lab, write the threshold you kept, any accounts or hosts you excluded, and why.
+// tuning_notes: Pending lab run. What I expect: the comsvcs.dll MiniDump or ProcDump command line from the atomic test should match, even if Defender blocks the dump. I expect very little noise.
 // atomic_test: T1003.001-2
 // status: untested
 

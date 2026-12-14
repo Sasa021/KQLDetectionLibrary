@@ -3,7 +3,7 @@
 // data_source: DeviceProcessEvents
 // description: Finds tasklist.exe and PowerShell Get-Process. Listing processes is normal on an admin workstation. Use this hunt together with a suspicious parent process, not on its own.
 // false_positives: Administrators, monitoring agents, and scripts that check whether a program is running.
-// tuning_notes: PLACEHOLDER. After you run this query in the lab, write the threshold you kept, any accounts or hosts you excluded, and why.
+// tuning_notes: Pending lab run. What I expect: tasklist from the atomic test should match. Admins and monitoring agents run it too, so I expect to use it with a suspicious parent process.
 // atomic_test: T1057-2
 // status: untested
 

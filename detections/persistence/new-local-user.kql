@@ -3,11 +3,11 @@
 // data_source: SecurityEvent
 // description: Returns Event ID 4720, which Windows writes when a local user account is created. It lists who created the account and the new account name.
 // false_positives: IT creating a lab user, and Windows features that add a service account. Confirm the subject account and the new name.
-// tuning_notes: PLACEHOLDER. After you run this query in the lab, write the threshold you kept, any accounts or hosts you excluded, and why.
+// tuning_notes: Pending lab run. What I expect: atomic test T1136.001-4 creates a local user and Event ID 4720 should appear. I expect low noise on a lab VM.
 // atomic_test: T1136.001-4
 // status: untested
 
-// Run in Microsoft Sentinel Logs, in the workspace from Sentinel-Home-SOC-Lab.
+// Run in Microsoft Sentinel Logs, in the workspace from SentinelHomeSOCLab.
 // Needs the SecurityEvent table and User Account Management auditing set to success.
 SecurityEvent
 | where TimeGenerated > ago(1d)
