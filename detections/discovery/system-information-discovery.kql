@@ -1,9 +1,9 @@
 // name: System information discovery
 // attack_technique: T1082
 // data_source: DeviceProcessEvents
-// description: Lists systeminfo.exe and hostname.exe process starts. These commands are common. Treat this as a hunt you pivot from, not as a finished alert.
+// description: Lists systeminfo.exe and hostname.exe process starts. These commands are common. Treat this as a hunt I pivot from, not as a finished alert.
 // false_positives: Inventory tools, login scripts, and anyone opening a command prompt to check the host name. systeminfo.exe is less common than hostname.exe.
-// tuning_notes: PLACEHOLDER. After you run this query in the lab, write the threshold you kept, any accounts or hosts you excluded, and why.
+// tuning_notes: Pending lab run. What I expect: systeminfo and hostname from the atomic test should match. hostname is very common, so I expect systeminfo to be the more useful row.
 // atomic_test: T1082-1
 // status: untested
 

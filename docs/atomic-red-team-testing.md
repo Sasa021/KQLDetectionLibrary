@@ -1,29 +1,29 @@
 # Atomic Red Team on the lab VM
 
-Atomic Red Team runs small tests that look like attacker techniques. Use it only on the Windows lab VM you own. One test number at a time. Then clean up that test before you start another.
+Atomic Red Team runs small tests that look like attacker techniques. Use it only on the Windows lab VM I own. One test number at a time. Then clean up that test before I start another.
 
-The test numbers below were taken from the Atomic Red Team `master` branch while this repo was scaffolded. The project inserts tests, and numbers move. Before you run anything, confirm the test name with `-ShowDetails`. The name column lists the words you should see. The on screen title sometimes puts a hyphen between those words. If the words do not match, stop. Do not guess a different number.
+The test numbers below were taken from the Atomic Red Team `master` branch when I wrote this repo. The project inserts tests, and numbers move. Before I run anything, confirm the test name with `-ShowDetails`. The name column lists the words I should see. The on screen title sometimes puts a hyphen between those words. If the words do not match, stop. Do not guess a different number.
 
 Do not run `Invoke-AtomicTest All`.
 
 ## Where this is allowed
 
-- One lab VM you control.
-- A local account you created for the test.
-- Your own lab tenant, and only for the two user sign-in check in the lab guide. That check is manual. It is not an Atomic spray.
+- One lab VM I control.
+- A local account I created for the test.
+- My own lab tenant, and only for the two user sign-in check in the lab guide. That check is manual. It is not an Atomic spray.
 
 ## Where this is not allowed
 
 - A work laptop, a family PC, or a server anyone else uses.
 - A machine joined to an employer domain.
-- Any host you do not own. If `-ShowDetails` shows a domain controller, a remote computer, or "all users", do not run it.
-- Any tenant that contains accounts you did not create for this lab.
+- Any host I do not own. If `-ShowDetails` shows a domain controller, a remote computer, or "all users", do not run it.
+- Any tenant that contains accounts I did not create for this lab.
 
-Take a snapshot first. An Azure managed disk snapshot adds storage cost. Delete it when you no longer need the rollback point. A local virtual machine checkpoint uses disk space on the PC that hosts the VM.
+Take a snapshot first. An Azure managed disk snapshot adds storage cost. Delete it when I no longer need the rollback point. A local virtual machine checkpoint uses disk space on the PC that hosts the VM.
 
 ## Install
 
-Do this on the lab VM, in an elevated PowerShell window. Read the installer in a browser before you run it:
+Do this on the lab VM, in an elevated PowerShell window. Read the installer in a browser before I run it:
 
 [https://github.com/redcanaryco/invoke-atomicredteam/wiki/Installing-Atomic-Red-Team](https://github.com/redcanaryco/invoke-atomicredteam/wiki/Installing-Atomic-Red-Team)
 
@@ -50,15 +50,15 @@ Invoke-AtomicTest T1082 -TestNumbers 1
 Invoke-AtomicTest T1082 -TestNumbers 1 -Cleanup
 ```
 
-Run `-GetPrereqs` only after `-CheckPrereqs` says something is missing, and only after you have read what it downloads. Several tests download binaries. You can skip those and use the manual command in this file instead.
+Run `-GetPrereqs` only after `-CheckPrereqs` says something is missing, and only after I have read what it downloads. Several tests download binaries. I can skip those and use the manual command in this file instead.
 
 Some PowerShell tests run inside the Atomic window. Defender then logs the Atomic process, not the technique command. When a `DeviceProcessEvents` query stays empty, run the manual line in this file. It starts a new `powershell.exe`, which is the process the query looks for.
 
-Checkpoints for the first test you keep: screenshots 9, 10, 11, 12, and 14 in [screenshot-checklist.md](screenshot-checklist.md).
+Checkpoints for the first test I keep: screenshots 9, 10, 11, 12, and 14 in [screenshot-checklist.md](screenshot-checklist.md).
 
 ## Tests that match the queries
 
-| Query | Command | Name you must see in ShowDetails |
+| Query | Command | Name I must see in ShowDetails |
 | --- | --- | --- |
 | `detections/discovery/system-information-discovery.kql` | `Invoke-AtomicTest T1082 -TestNumbers 1` | System Information Discovery |
 | `detections/discovery/process-discovery.kql` | `Invoke-AtomicTest T1057 -TestNumbers 2` | Process Discovery, tasklist |
@@ -91,14 +91,14 @@ T1110.003 test 4, and the other spray tests under T1110.003, try a password acro
 - T1110.003 in full. It is a password spray.
 - T1098 test 2, Domain Account and Group Manipulate. The default group is Domain Admins.
 - T1136.001 test 9. It downloads a remote script. Tests 4 and 8 are the local `net user` tests.
-- T1003.001 tests that use Mimikatz (test 6 and test 10 when this file was written). Test 2 uses `comsvcs.dll`, which is already on Windows. It still dumps LSASS. Skip it if you do not want that file on disk.
+- T1003.001 tests that use Mimikatz (test 6 and test 10 when this file was written). Test 2 uses `comsvcs.dll`, which is already on Windows. It still dumps LSASS. Skip it if I do not want that file on disk.
 - T1685.005 test 4, BlackCat Ransomware Full Log Clear. It clears every log. Test 1 clears one log. That is the only clear test to consider.
 - T1543.003 tests that install a service on a remote computer. Test 2 is local. The manual `sc.exe` command below avoids the download.
-- Any test whose details mention ESXi, AWS, Azure roles, or a domain controller, unless the target is a lab you built for that purpose. This repo does not use those tests.
+- Any test whose details mention ESXi, AWS, Azure roles, or a domain controller, unless the target is a lab I built for that purpose. This repo does not use those tests.
 
 ## Manual commands when the atomic is a poor fit
 
-Run these on the lab VM. They exist so the process command line is visible, or so you can avoid a download.
+Run these on the lab VM. They exist so the process command line is visible, or so I can avoid a download.
 
 Encoded PowerShell. The text it runs is `Write-Output "lab encoded command test"`.
 
@@ -131,7 +131,7 @@ powershell.exe -NoProfile -Command "Set-MpPreference -DisableRealtimeMonitoring 
 
 Open Windows Security and confirm the setting labelled **Real-time protection** is On.
 
-Security log clear, only as the last test, and only if Sentinel already has the events you need:
+Security log clear, only as the last test, and only if Sentinel already has the events I need:
 
 ```powershell
 Invoke-AtomicTest T1685.005 -TestNumbers 1 -ShowDetails
@@ -161,7 +161,7 @@ net user T1136.001_Admin /delete
 net user labguess /delete
 ```
 
-Scheduled tasks. Do this before you restart the VM. The startup task launches Calculator.
+Scheduled tasks. Do this before I restart the VM. The startup task launches Calculator.
 
 ```bat
 schtasks /delete /tn "T1053_005_OnLogon" /f
@@ -182,7 +182,7 @@ sc.exe delete AtomicTestService_CMD
 sc.exe delete LabSvc
 ```
 
-SAM hives. These files are credential material. Delete them before you shut down.
+SAM hives. These files are credential material. Delete them before I shut down.
 
 ```bat
 del %temp%\sam
@@ -219,7 +219,7 @@ Confirm **Real-time protection** is On in Windows Security.
 
 ## After the last sitting
 
-You can remove the Atomic Red Team folder when you no longer need it:
+I can remove the Atomic Red Team folder when I no longer need it:
 
 ```powershell
 Remove-Item -Recurse -Force C:\AtomicRedTeam -ErrorAction Ignore
@@ -227,4 +227,4 @@ Remove-Item -Recurse -Force C:\AtomicRedTeam -ErrorAction Ignore
 
 Restore the snapshot if the VM is unstable. Then delete extra snapshots so storage cost does not linger.
 
-Go back to the lab guide and fill only the index rows you earned.
+Go back to the lab guide and fill only the index rows I earned.

@@ -3,7 +3,7 @@
 // data_source: DeviceProcessEvents
 // description: Finds sc.exe creating a service, or PowerShell New-Service. A new service is also Privilege Escalation. Event ID 4697 in SecurityEvent is the matching Windows audit event when Security System Extension auditing is on.
 // false_positives: Software installation and Windows features adding a service. Read the service name and the binary path.
-// tuning_notes: PLACEHOLDER. After you run this query in the lab, write the threshold you kept, any accounts or hosts you excluded, and why.
+// tuning_notes: Pending lab run. What I expect: sc.exe creating a service in atomic test T1543.003-2 should match. Software installs will add noise, so I plan to read the service name and the binary path.
 // atomic_test: T1543.003-2
 // status: untested
 

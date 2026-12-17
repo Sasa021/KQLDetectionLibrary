@@ -1,12 +1,12 @@
 # Lab guide
 
-Run this on a tenant and a VM you own. Do not point any test at an employer network, a customer tenant, or a machine that holds real passwords you care about.
+Run this on a tenant and a VM I own. Do not point any test at an employer network, a customer tenant, or a machine that holds real passwords I care about.
 
-These queries do not create Azure resources. The cost is the data you already ingest, plus anything new you turn on. Set a daily cap before you hunt.
+These queries do not create Azure resources. The cost is the data I already ingest, plus anything new I turn on. Set a daily cap before I hunt.
 
 ## Time
 
-These are planning estimates for someone who already has the Sentinel workspace from [Sentinel-Home-SOC-Lab](https://github.com/Sasa021/Sentinel-Home-SOC-Lab).
+These are planning estimates for someone who already has the Sentinel workspace from [SentinelHomeSOCLab](https://github.com/Sasa021/SentinelHomeSOCLab).
 
 | Part | Estimate |
 | --- | --- |
@@ -17,47 +17,47 @@ These are planning estimates for someone who already has the Sentinel workspace 
 | A first pass of the discovery hunts only | about 2 hours |
 | Account, task, service, and Run key tests, with cleanup | about 2 hours |
 | Credential dump tests | a separate sitting, after a snapshot |
-| Log clearing | last, and only if you accept that the local log is gone |
-| Report from the template | about 2 hours after you have real notes |
+| Log clearing | last, and only if I accept that the local log is gone |
+| Report from the template | about 2 hours after I have real notes |
 
-You do not have to test all 20 queries in one day. Leave Tested and Fired blank for any query you skip.
+I do not have to test all 20 queries in one day. Tested and Fired stay as "Pending lab run" for any query I skip.
 
 ## Prerequisites
 
-- The Microsoft Sentinel workspace from Sentinel-Home-SOC-Lab, in a subscription you control. Do not create another workspace.
+- The Microsoft Sentinel workspace from SentinelHomeSOCLab, in a subscription I control. Do not create another workspace.
 - Rights on that resource group to read logs and to set a daily cap.
-- A Windows 10 or Windows 11 lab VM you own. It must not be joined to an employer domain.
-- Two local accounts on that VM: your admin, and a spare admin. A failed logon test must not be able to lock the only admin.
-- A snapshot or checkpoint of the VM before the first atomic test. An Azure disk snapshot costs storage money. A local Hyper-V or VirtualBox snapshot uses disk space on your PC. Delete extra snapshots when the lab is finished.
+- A Windows 10 or Windows 11 lab VM I own. It must not be joined to an employer domain.
+- Two local accounts on that VM: my admin, and a spare admin. A failed logon test must not be able to lock the only admin.
+- A snapshot or checkpoint of the VM before the first atomic test. An Azure disk snapshot costs storage money. A local Hyper-V or VirtualBox snapshot uses disk space on my PC. Delete extra snapshots when the lab is finished.
 - A browser signed in to the lab tenant at [https://portal.azure.com](https://portal.azure.com).
 - Optional, for `DeviceProcessEvents` and `DeviceFileEvents`: Microsoft Defender for Endpoint on that VM, with advanced hunting available. Use the Defender portal at [https://security.microsoft.com](https://security.microsoft.com). Do not buy a plan for this project without reading the current price.
 - Optional, for `SigninLogs`: the Microsoft Entra ID connector with Sign-in logs. If the portal says the license cannot export those logs, skip that query.
 
-Clone this repo on a machine you use for notes. You can paste queries from the files. You do not need the repo cloned on the lab VM.
+Clone this repo on a machine I use for notes. I can paste queries from the files. I do not need the repo cloned on the lab VM.
 
 ## Cost and cleanup
 
-Read the current pages before you rely on a number. Prices change.
+Read the current pages before I rely on a number. Prices change.
 
 - Microsoft Sentinel billing: [https://learn.microsoft.com/en-us/azure/sentinel/billing](https://learn.microsoft.com/en-us/azure/sentinel/billing)
 - Azure Monitor Logs costs: [https://learn.microsoft.com/en-us/azure/azure-monitor/logs/cost-logs](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/cost-logs)
 
 What those pages said when this guide was written:
 
-- The Sentinel free trial waives analytics log ingestion and Sentinel analysis for the first 10 GB per day, for 31 days, with a limit of 20 workspaces per tenant. Automation, bring your own machine learning, and the Sentinel data lake can still be charged during the trial. Do not turn those on for this lab.
-- After the trial, analytics logs are pay as you go unless you choose a commitment tier. Commitment tiers start at a large daily volume and lock you in for 31 days. Do not pick one for a home lab.
-- The separate Log Analytics Free Trial tier caps a workspace at 500 MB per day and 7 days of retention. That is not the same offer as the Sentinel 31 day trial. Do not switch tiers until you have read the cost page.
+- The Sentinel free trial waives analytics log ingestion and Sentinel analysis for the first 10 GB per day, for 31 days, with a limit of 20 workspaces per tenant. Automation, bring my own machine learning, and the Sentinel data lake can still be charged during the trial. Do not turn those on for this lab.
+- After the trial, analytics logs are pay as you go unless I choose a commitment tier. Commitment tiers start at a large daily volume and lock I in for 31 days. Do not pick one for a home lab.
+- The separate Log Analytics Free Trial tier caps a workspace at 500 MB per day and 7 days of retention. That is not the same offer as the Sentinel 31 day trial. Do not switch tiers until I have read the cost page.
 - On analytics pay as you go, Azure Monitor currently includes 5 GB per month per billing account at no charge. Once Sentinel is enabled, Sentinel meters can replace that story. The billing article is the source of truth.
 
 Practical rules:
 
-1. Set a daily cap at 1 GB before you run tests. Raise it only if ingestion stops and you know why.
+1. Set a daily cap at 1 GB before I run tests. Raise it only if ingestion stops and I know why.
 2. Do not stream Defender raw events into Sentinel for this project. Hunt those tables in the Defender portal.
 3. Do not enable User and Entity Behavior Analytics, a data lake, or playbooks that call paid APIs.
 4. Check Cost Management in the Azure portal at the end of each sitting.
-5. When the whole lab is finished, remove connectors you enabled only for this repo. Do not delete the Sentinel-Home-SOC-Lab resource group if that project is still in use.
+5. When the whole lab is finished, remove connectors I enabled only for this repo. Do not delete the SentinelHomeSOCLab resource group if that project is still in use.
 6. Delete lab users, scheduled tasks, services, Run key values, dump files, and hive copies. The cleanup commands are in [atomic-red-team-testing.md](atomic-red-team-testing.md).
-7. Delete old VM snapshots so you are not paying for disks you no longer need.
+7. Delete old VM snapshots so I am not paying for disks I no longer need.
 
 Checkpoint: screenshot 2, `evidence/02-daily-cap.png`.
 
@@ -65,9 +65,9 @@ Checkpoint: screenshot 2, `evidence/02-daily-cap.png`.
 
 1. Open [https://portal.azure.com](https://portal.azure.com) and sign in with the lab tenant.
 2. Search for **Microsoft Sentinel** and open it.
-3. Select the workspace you created for Sentinel-Home-SOC-Lab.
-4. If you do not see it, stop. Build it in that repo first. Do not click **Create** here.
-5. Note the workspace name and resource group in your private notes. Do not commit the subscription ID.
+3. Select the workspace I created for SentinelHomeSOCLab.
+4. If I do not see it, stop. Build it in that repo first. Do not click **Create** here.
+5. Note the workspace name and resource group in my private notes. Do not commit the subscription ID.
 
 Checkpoint: screenshot 1, `evidence/01-sentinel-workspace.png`.
 
@@ -92,8 +92,8 @@ Checkpoint: screenshot 2, `evidence/02-daily-cap.png`.
 1. In Microsoft Sentinel, open **Configuration**, then **Data connectors**.
 2. Search for **Windows Security Events**.
 3. Open the Azure Monitor Agent connector, not the legacy agent. The legacy agent is retired.
-4. If the status is already Connected, leave it. That connection belongs to Sentinel-Home-SOC-Lab.
-5. If it is not connected, follow the connector steps in Sentinel-Home-SOC-Lab. Do not invent a second data collection rule from this guide.
+4. If the status is already Connected, leave it. That connection belongs to SentinelHomeSOCLab.
+5. If it is not connected, follow the connector steps in SentinelHomeSOCLab. Do not invent a second data collection rule from this guide.
 
 Checkpoint: screenshot 3, `evidence/03-windows-security-events-connector.png`.
 
@@ -101,7 +101,7 @@ Checkpoint: screenshot 3, `evidence/03-windows-security-events-connector.png`.
 
 1. In **Data connectors**, search for **Microsoft Entra ID**.
 2. Open the connector page.
-3. Tick **Sign-in logs** only. Leave the other log types unticked. Audit logs and provisioning logs add volume you do not need for these queries.
+3. Tick **Sign-in logs** only. Leave the other log types unticked. Audit logs and provisioning logs add volume I do not need for these queries.
 4. Select **Apply changes**.
 
 If the page refuses the checkbox because of a license, capture that page and skip `detections/credential-access/entra-password-spray.kql`. Do not buy Entra ID P1 only to tick a box. Write the gap in the report.
@@ -126,7 +126,7 @@ Leave the Microsoft Defender XDR connector in Sentinel turned off for raw events
 
 ## 4. Turn on the audit policy
 
-The `SecurityEvent` queries need these Windows audit subcategories. Names below are the English Windows labels. If a command says the subcategory was not found, run `auditpol /list /subcategory:*` and use the label your language shows.
+The `SecurityEvent` queries need these Windows audit subcategories. Names below are the English Windows labels. If a command says the subcategory was not found, run `auditpol /list /subcategory:*` and use the label my language shows.
 
 On the lab VM, open **Command Prompt** as administrator.
 
@@ -148,9 +148,9 @@ auditpol /get /subcategory:"Security System Extension"
 auditpol /get /subcategory:"Other Object Access Events"
 ```
 
-You want Success and Failure for Logon, User Account Management, and Security Group Management. Success is enough for Security System Extension and Other Object Access Events.
+I want Success and Failure for Logon, User Account Management, and Security Group Management. Success is enough for Security System Extension and Other Object Access Events.
 
-Optional, and only if you also want command lines inside `SecurityEvent` event 4688. The Defender queries do not need this.
+Optional, and only if I also want command lines inside `SecurityEvent` event 4688. The Defender queries do not need this.
 
 ```bat
 auditpol /set /subcategory:"Process Creation" /success:enable
@@ -171,7 +171,7 @@ SecurityEvent
 | order by Events desc
 ```
 
-This check is not one of the detection files. If it returns no rows, stop. Fix the data collection rule before you run Atomic Red Team. Do not paste a number you did not see.
+This check is not one of the detection files. If it returns no rows, stop. Fix the data collection rule before I run Atomic Red Team. Do not paste a number I did not see.
 
 ## 5. Where to run each query
 
@@ -179,7 +179,7 @@ Set the time picker to **Last 7 days** every time. The picker can hide rows even
 
 | Header `data_source` | Where to paste the file |
 | --- | --- |
-| `SecurityEvent` | Sentinel, **Logs**, on the Sentinel-Home-SOC-Lab workspace |
+| `SecurityEvent` | Sentinel, **Logs**, on the SentinelHomeSOCLab workspace |
 | `SigninLogs` | Sentinel, **Logs**, same workspace |
 | `DeviceProcessEvents` | Defender portal, **Hunting**, **Advanced hunting** |
 | `DeviceFileEvents` | Defender portal, **Hunting**, **Advanced hunting** |
@@ -190,7 +190,7 @@ In Defender: **Hunting**, **Advanced hunting**. Paste the query. Set the time ra
 
 Checkpoint: screenshot 7, `evidence/07-sentinel-query.png`, and screenshot 8, `evidence/08-defender-hunting-query.png`.
 
-Sign-in logs can lag 15 to 30 minutes, sometimes longer. Security events through the Azure Monitor Agent are often visible within 15 minutes. If the first run is empty, wait and run it once more before you write "did not fire".
+Sign-in logs can lag 15 to 30 minutes, sometimes longer. Security events through the Azure Monitor Agent are often visible within 15 minutes. If the first run is empty, wait and run it once more before I write "did not fire".
 
 ## 6. Run tests
 
@@ -207,19 +207,19 @@ Suggested order, safest first:
 7. T1074.001-3 zip into Temp. Then `detections/collection/archive-staged-in-temp.kql`.
 8. T1136.001-4 new local user. Then `detections/persistence/new-local-user.kql`. Run cleanup.
 9. T1136.001-8 new local admin. Then `detections/persistence/local-administrators-member-added.kql`. Run cleanup. This test also creates a user, so 4720 can fire as well.
-10. T1053.005-1 scheduled tasks. Then `detections/persistence/scheduled-task-created.kql`. Delete the tasks before you restart. They start `calc.exe`.
+10. T1053.005-1 scheduled tasks. Then `detections/persistence/scheduled-task-created.kql`. Delete the tasks before I restart. They start `calc.exe`.
 11. T1547.001-1 Run key. Then `detections/persistence/registry-run-key.kql`. Run cleanup.
-12. Service create. Prefer the manual `sc.exe` command in the atomic guide so you do not download a binary. Then `detections/persistence/windows-service-created.kql`. Delete the service.
+12. Service create. Prefer the manual `sc.exe` command in the atomic guide so I do not download a binary. Then `detections/persistence/windows-service-created.kql`. Delete the service.
 13. Manual failed logons for `detections/credential-access/windows-failed-logon-brute-force.kql`. Steps are below. Do not aim T1110.001-1 at a domain controller.
 14. Manual Entra sign-in failures for `detections/credential-access/entra-password-spray.kql`, and only if screenshot 4 shows the connector is allowed.
 15. T1021.001-1 RDP attempt to `127.0.0.1`. Then `detections/lateral-movement/rdp-logon.kql`. Run cleanup and check `cmdkey /list`.
 16. T1003.002-1 registry hive save. Then `detections/credential-access/sam-hive-save.kql`. Delete the files in `%temp%` in the same sitting.
-17. T1003.001-2 comsvcs LSASS dump. Then `detections/credential-access/lsass-memory-dump.kql`. Delete the dump. Skip this if you do not want credential material on the VM. Leaving the query untested is acceptable.
+17. T1003.001-2 comsvcs LSASS dump. Then `detections/credential-access/lsass-memory-dump.kql`. Delete the dump. Skip this if I do not want credential material on the VM. Leaving the query untested is acceptable.
 18. T1685-19 Defender real time protection. Then `detections/defense-impairment/defender-realtime-protection-disabled.kql`. Run the cleanup immediately and confirm Windows Security shows protection on.
 19. T1685.005-1 clear the System log. Then `detections/defense-impairment/wevtutil-clear-event-log.kql`. There is no undo.
-20. Optional: the same clear test with `log_name` set to `Security`, only after Sentinel already has the events you need. Then `detections/defense-impairment/security-audit-log-cleared.kql`.
+20. Optional: the same clear test with `log_name` set to `Security`, only after Sentinel already has the events I need. Then `detections/defense-impairment/security-audit-log-cleared.kql`.
 
-After each test, fill one row in your notes: query path, time, fired or not, evidence file. Update [detections-index.md](../detections-index.md) only for that query.
+After each test, fill one row in my notes: query path, time, fired or not, evidence file. Update [detections-index.md](../detections-index.md) only for that query.
 
 Checkpoints: screenshots 9 to 14.
 
@@ -248,7 +248,7 @@ net use \\127.0.0.1\IPC$ /delete
 net user labguess /delete
 ```
 
-If the first cleanup command says the connection does not exist, that is fine. Do not run the failed logon against your admin account.
+If the first cleanup command says the connection does not exist, that is fine. Do not run the failed logon against my admin account.
 
 ### Manual Entra password spray check
 
@@ -256,8 +256,8 @@ Do not run Atomic Red Team T1110.003. Those tests try a password against many or
 
 1. Open [https://entra.microsoft.com](https://entra.microsoft.com).
 2. Go to **Users**, **New user**, **Create new user**.
-3. Create `lab.spray1` and `lab.spray2` on your lab domain. Give them no directory roles.
-4. Set a password you do not use anywhere else.
+3. Create `lab.spray1` and `lab.spray2` on my lab domain. Give them no directory roles.
+4. Set a password I do not use anywhere else.
 5. In a private browser window, open [https://portal.azure.com](https://portal.azure.com).
 6. Try `lab.spray1` with a wrong password once.
 7. Within a few minutes, on the same network, try `lab.spray2` with a wrong password once.
@@ -271,21 +271,21 @@ Cleanup: block sign-in for both users, then delete them.
 ## 7. Record what happened
 
 - A row that matches the test: set Fired to `yes` and point at the screenshot.
-- A query that returns no rows after you waited: set Fired to `no`. Keep the empty screenshot.
-- A query you did not run: leave both cells blank.
-- Change `status: untested` to `status: tested` in the `.kql` file only after you ran it.
-- Replace the `PLACEHOLDER` tuning note with the threshold or exclusion you actually kept. If you changed nothing, write that you kept the starter values and why.
+- A query that returns no rows after I waited: set Fired to `no`. Keep the empty screenshot.
+- A query I did not run: leave both cells as "Pending lab run".
+- Change `status: untested` to `status: tested` in the `.kql` file only after I ran it.
+- Replace the "Pending lab run" tuning note with the threshold or exclusion I actually kept. If I changed nothing, write that I kept the starter values and why.
 
-Checkpoint: screenshot 15, `evidence/15-detections-index.png`.
+Screenshot pending: checkpoint 15, `evidence/15-detections-index.png`.
 
-Copy [report-template.md](report-template.md) to a new file such as `docs/lab-report.md` when you are ready to write the report. Do not fill the template with example findings.
+Copy [report-template.md](report-template.md) to a new file such as `docs/lab-report.md` when I am ready to write the report. Do not fill the template with example findings.
 
 ## 8. Close the lab for the day
 
-1. Run cleanup for every test you started. Confirm Defender real time protection is on if you touched it.
+1. Run cleanup for every test I started. Confirm Defender real time protection is on if I touched it.
 2. Delete dump files and registry hive copies from `%temp%`.
-3. Delete lab users you created.
-4. Confirm scheduled tasks `T1053_005_OnLogon` and `T1053_005_OnStartup` are gone before you shut down.
+3. Delete lab users I created.
+4. Confirm scheduled tasks `T1053_005_OnLogon` and `T1053_005_OnStartup` are gone before I shut down.
 5. Glance at **Usage and estimated costs** and at Azure Cost Management.
 6. Keep the daily cap on.
 

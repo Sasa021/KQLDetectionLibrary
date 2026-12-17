@@ -2,8 +2,8 @@
 // attack_technique: T1059.001
 // data_source: DeviceProcessEvents
 // description: Finds powershell.exe or pwsh.exe launched with an encoded command switch. It matches -EncodedCommand, -Enc, -Ec, and a lone -E or /E only when a long encoded blob follows. A normal -Encoding argument does not match.
-// false_positives: Installers and management tools sometimes start encoded PowerShell. Decode the blob in the lab and record the parent process before you call it hostile.
-// tuning_notes: PLACEHOLDER. After you run this query in the lab, write the threshold you kept, any accounts or hosts you excluded, and why.
+// false_positives: Installers and management tools sometimes start encoded PowerShell. Decode the blob in the lab and record the parent process before I call it hostile.
+// tuning_notes: Pending lab run. What I expect: atomic test T1059.001-15 uses an encoded command and should match. Installers and management tools may add noise, so I plan to decode the blob and note the parent process first.
 // atomic_test: T1059.001-15
 // status: untested
 

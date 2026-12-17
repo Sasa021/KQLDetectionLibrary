@@ -3,7 +3,7 @@
 // data_source: DeviceProcessEvents
 // description: Finds schtasks.exe creating a task. Scheduled tasks are also Execution and Privilege Escalation. Event ID 4698 in SecurityEvent is the Windows audit record for task creation if Other Object Access Events auditing is on. This query uses the process command line because that is what the atomic test runs.
 // false_positives: Software installers, Group Policy, and administrators creating a task. Read the task name and the program it starts.
-// tuning_notes: PLACEHOLDER. After you run this query in the lab, write the threshold you kept, any accounts or hosts you excluded, and why.
+// tuning_notes: Pending lab run. What I expect: schtasks creating a task in atomic test T1053.005-1 should match. Installers and Group Policy will add noise, so I plan to read the task name and the program it starts.
 // atomic_test: T1053.005-1
 // status: untested
 

@@ -3,7 +3,7 @@
 // data_source: DeviceProcessEvents
 // description: Finds netstat.exe and PowerShell Get-NetTCPConnection. Both are common on a lab VM. This is a hunt, not a finished alert.
 // false_positives: Troubleshooting, inventory scripts, and security tools that list open sockets.
-// tuning_notes: PLACEHOLDER. After you run this query in the lab, write the threshold you kept, any accounts or hosts you excluded, and why.
+// tuning_notes: Pending lab run. What I expect: netstat from the atomic test should match. It is common on any VM, so I expect many other rows and I will treat this as a hunt, not an alert.
 // atomic_test: T1049-1
 // status: untested
 

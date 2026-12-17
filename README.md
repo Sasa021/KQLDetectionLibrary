@@ -1,33 +1,44 @@
 # KQL Detection Library
 
-A lab library of Kusto Query Language (KQL) hunts for Microsoft Sentinel and Microsoft Defender XDR. The hunts are mapped to MITRE ATT&CK. You run them against your own lab tenant and your own lab VM.
+> **Status: 80% complete, pending screenshots.**
+> The 20 queries, the index, the guides, the Atomic Red Team notes and the header checker are done. I have not run the lab yet. Every query is marked `status: untested`. Results and tuning notes say "Pending lab run" or are written as what I expect to see. Screenshots are marked "Screenshot pending". I will add them after I run the lab and redact them first.
 
-Nothing in this repository is a tested detection yet. Every query is marked `untested`. The results tables are empty on purpose. Add screenshots, rows, and lessons only after you produce them. Do not invent a finding to fill a gap.
+This is my lab library of Kusto Query Language (KQL) hunts for Microsoft Sentinel and Microsoft Defender XDR. The hunts are mapped to MITRE ATT&CK. I run them against my own lab tenant and my own lab VM, with simulated activity only.
 
-This repo does not build the Sentinel workspace. Use the workspace from [Sentinel-Home-SOC-Lab](https://github.com/Sasa021/Sentinel-Home-SOC-Lab). Do not create a second workspace for these queries.
+Nothing in this repository is a tested detection yet. The results tables are marked as pending on purpose. I add screenshots, rows and lessons only after I produce them. I will not invent a finding to fill a gap.
 
-## What this proves
+This repo does not build the Sentinel workspace. I use the workspace from [SentinelHomeSOCLab](https://github.com/Sasa021/SentinelHomeSOCLab) and I do not create a second one for these queries.
 
-When the lab is finished, the repo can show that you can:
+## What this shows
+
+When the lab is finished, the repo can show that I can:
 
 - Write KQL against real Sentinel and Defender tables.
 - Map a hunt to a current ATT&CK technique.
-- Generate the matching activity on a lab VM you own, with Atomic Red Team or a small manual step.
+- Generate the matching activity on a lab VM I own, with Atomic Red Team or a small manual step.
 - Say whether the query fired, and what would make it noisy.
 
-It does not prove that the queries are production ready. A row in a lab is not an incident.
+It does not show that the queries are production ready. A row in a lab is not an incident.
+
+## What is still pending
+
+- Running each query against my lab data, one at a time, with its matching test.
+- The 15 screenshots in [docs/screenshot-checklist.md](docs/screenshot-checklist.md).
+- The Tested and Fired columns in [detections-index.md](detections-index.md). They say "Pending lab run" for now.
+- The tuning notes in each query. They hold what I expect for now, and I replace them with what I really kept.
+- The report from [docs/report-template.md](docs/report-template.md).
 
 ## Skills and tools
 
 - KQL in Microsoft Sentinel Logs and in Defender XDR advanced hunting
-- Windows Security auditing (`SecurityEvent` IDs such as 4625, 4720, 4732, and 1102)
+- Windows Security auditing (`SecurityEvent` IDs such as 4625, 4720, 4732 and 1102)
 - Defender tables (`DeviceProcessEvents`, `DeviceFileEvents`)
-- Entra ID sign-in logs (`SigninLogs`), if the tenant can export them
+- Entra ID sign in logs (`SigninLogs`), if the tenant can export them
 - MITRE ATT&CK Enterprise
 - Atomic Red Team and Invoke-AtomicRedTeam, on the lab VM only
-- The Azure Monitor Agent collection you already set up in Sentinel-Home-SOC-Lab
+- The Azure Monitor Agent collection I already set up in SentinelHomeSOCLab
 
-Prefer free tiers. Read the cost section in [docs/lab-guide.md](docs/lab-guide.md) before you enable a connector. Ingestion can cost money after a trial ends. A daily cap is part of the lab, not an optional extra.
+I prefer free tiers. I read the cost section in [docs/lab-guide.md](docs/lab-guide.md) before I enable a connector. Ingestion can cost money after a trial ends. A daily cap is part of the lab, not an optional extra.
 
 ## ATT&CK techniques
 
@@ -59,11 +70,11 @@ Some techniques sit in more than one tactic. The folder is the tactic used for t
 
 T1053.005 is also Execution and Privilege Escalation. T1098.007, T1543.003, and T1547.001 are also Privilege Escalation.
 
-The full list of files, with blank test columns, is [detections-index.md](detections-index.md).
+The full list of files, with the Tested and Fired columns marked pending, is [detections-index.md](detections-index.md).
 
 ## Architecture
 
-You do not need a new Azure resource for this repo. Queries read data the Sentinel lab already collects, plus Defender advanced hunting if the lab VM is onboarded.
+I do not need a new Azure resource for this repo. Queries read data the Sentinel lab already collects, plus Defender advanced hunting if the lab VM is onboarded.
 
 ```mermaid
 flowchart LR
@@ -84,7 +95,7 @@ flowchart LR
   hunting --> review
 ```
 
-The dotted line is optional. Streaming Defender raw events into Sentinel copies data you can already search in advanced hunting, and it can increase the ingestion bill. For this lab, run `DeviceProcessEvents` and `DeviceFileEvents` queries in the Defender portal.
+The dotted line is optional. Streaming Defender raw events into Sentinel copies data I can already search in advanced hunting, and it can increase the ingestion bill. For this lab, run `DeviceProcessEvents` and `DeviceFileEvents` queries in the Defender portal.
 
 `SecurityEvent` and `SigninLogs` use `TimeGenerated`. Defender device tables use `Timestamp`. That difference is expected.
 
@@ -124,45 +135,72 @@ Each `.kql` file starts with a header:
 // status:
 ```
 
-`tuning_notes` must keep the word `PLACEHOLDER` until you replace the note with what you actually changed. `status` stays `untested` until you have run that query. Check the files with:
+`tuning_notes` starts with "Pending lab run" and says what I expect. I replace it with what I actually kept after I run the query. `status` stays `untested` until I have run that query. Check the files with:
 
 ```bash
 python3 tools/validate-kql-headers.py
 ```
 
-On Windows you can use `py -3 tools\validate-kql-headers.py`.
+On Windows I can use `py -3 tools\validate-kql-headers.py`.
 
 ## How to reproduce
 
-Lab only. Your tenant, your VM, no employer data and no customer data.
+Lab only. My tenant, my VM, no employer data and no customer data.
 
-1. Read [docs/lab-guide.md](docs/lab-guide.md) and set a daily cap before you hunt.
-2. Confirm `SecurityEvent` is arriving in the Sentinel workspace from Sentinel-Home-SOC-Lab.
-3. Onboard the lab VM to Defender only if you want the `Device*` queries. Use advanced hunting rather than a second copy of the data in Sentinel.
+1. Read [docs/lab-guide.md](docs/lab-guide.md) and set a daily cap before I hunt.
+2. Confirm `SecurityEvent` is arriving in the Sentinel workspace from SentinelHomeSOCLab.
+3. Onboard the lab VM to Defender only if I want the `Device*` queries. Use advanced hunting rather than a second copy of the data in Sentinel.
 4. Follow [docs/atomic-red-team-testing.md](docs/atomic-red-team-testing.md). Run one test at a time on the lab VM, then run the cleanup for that test.
 5. Save screenshots under `evidence/` using the names in [docs/screenshot-checklist.md](docs/screenshot-checklist.md). Redact IPs, tenant IDs, emails, and secrets.
-6. Fill the Tested and Fired columns in [detections-index.md](detections-index.md) only for queries you ran.
+6. Fill the Tested and Fired columns in [detections-index.md](detections-index.md) only for queries I ran.
 7. Write the report from [docs/report-template.md](docs/report-template.md).
 
 Planning time is in the lab guide. A first pass of the safe discovery hunts is an afternoon if the workspace already exists. Credential dumps and log clearing need a snapshot and a separate sitting.
 
 ## Results
 
-PLACEHOLDER. Do not paste sample rows here until they come from your own lab run. For each query you test, record the date, the atomic test or the manual step, whether it fired, and the evidence file name.
+Status: Pending lab run.
 
-| Query | Date tested | Fired (yes/no) | Evidence file |
-| --- | --- | --- | --- |
-| | | | |
+I will not paste sample rows here. For each query I test, I record the date, the atomic test or the manual step, whether it fired, and the evidence file name. The "What I expect" column is my plan and not an observed result.
+
+| Group | Queries | What I expect | Date tested | Fired (yes/no) | Evidence file |
+| --- | --- | --- | --- | --- | --- |
+| Credential access | 4 | The brute force and spray checks should fire on a small manual test. The LSASS and SAM checks should fire on the atomic test command line, even if Defender blocks the action | Pending lab run | Pending lab run | Screenshot pending |
+| Execution and command and control | 2 | Both should fire on the atomic test. Admin scripts and updates may add noise | Pending lab run | Pending lab run | Screenshot pending |
+| Persistence | 5 | Each should fire on its matching atomic test. Installers will add noise to the Run key, task and service checks | Pending lab run | Pending lab run | Screenshot pending |
+| Defense impairment | 3 | Should fire only on the matching test. The Security log clear check may show no rows unless I clear the Security log | Pending lab run | Pending lab run | Screenshot pending |
+| Discovery | 4 | Should fire, but they are noisy by design. I expect to need a parent process pivot | Pending lab run | Pending lab run | Screenshot pending |
+| Lateral movement | 1 | My own RDP sessions will show until I tune my management address out | Pending lab run | Pending lab run | Screenshot pending |
+| Collection | 1 | Should fire on the zip test. Browser and installer archives add noise | Pending lab run | Pending lab run | Screenshot pending |
+
+Screenshot pending: one query in Sentinel Logs after its atomic test, with the time range visible (evidence/12-query-after-test.png).
+
+Screenshot pending: a query that returns an empty grid, with the query text visible (evidence/13-empty-result.png).
 
 ## Lessons learned
 
-PLACEHOLDER. Write this after the lab. Include what was noisy, what never fired, what you would change, and which tests you would not run again.
+### From planning and building
+
+These come from how I built the library. They are not results from a run.
+
+- **Table names differ.** `SecurityEvent` and `SigninLogs` use `TimeGenerated`. Defender device tables use `Timestamp`. I keep this in mind when I move a query between portals.
+- **Technique IDs move.** ATT&CK v19 renumbered two techniques I use, so I use the current IDs and say so.
+- **A header on every query helps.** Each file says what it hunts, what could be a false positive and what I tested. The checker script keeps the headers honest.
+- **Starter thresholds are low on purpose.** They let a tiny lab test show up. They are not production values.
+- **One test at a time.** I run one atomic test, then clean it up before the next.
+
+### What I expect to learn from the run
+
+Pending lab run. After the lab I will write these in my own words:
+
+- Which hunt was too noisy to alert on.
+- Which test did not show up, and what might explain it.
+- What I would change in a threshold or an exclusion.
+- Which atomic tests I would not run again.
 
 ## About me
 
-PLACEHOLDER. Replace this with your own summary before you treat the README as finished.
+Mosa Mofokeng, Cyber Security Analyst in Cape Town. I hold the ISC2 Certified in Cybersecurity (CC) certification and a NEMISA Certificate of Completion for the Microsoft SC-200 Security Operations Analyst Associate course, and I am constantly in pursuit of skills, knowledge, and opportunities.
 
-Mosa Mofokeng is a junior Cyber Security Analyst in Cape Town, South Africa. He holds ISC2 CC and Microsoft SC-200. He is building this lab himself.
-
-- LinkedIn: add your LinkedIn profile URL here
+- LinkedIn: [linkedin.com/in/mosa-m-159919264](https://www.linkedin.com/in/mosa-m-159919264)
 - GitHub: [github.com/Sasa021](https://github.com/Sasa021)
